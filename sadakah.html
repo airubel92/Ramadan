@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সদাকা ও দান - রমজান ২০২৬</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .sadakah-hero {
+            background: linear-gradient(rgba(0, 77, 64, 0.8), rgba(0, 77, 64, 0.8)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--secondary-gold);
+            transition: var(--transition);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tip-card i {
+            font-size: 40px;
+            color: var(--secondary-gold);
+            margin-bottom: 15px;
+        }
+
+        .charity-list {
+            margin-top: 50px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .charity-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .charity-item:last-child { border-bottom: none; }
+
+        .charity-info h4 {
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        /* Enhanced Footer */
+        .footer-main {
+            background: #002d25;
+            color: #fff;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .footer-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-gold), transparent, var(--secondary-gold));
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .f-col h3 {
+            color: var(--secondary-gold);
+            margin-bottom: 25px;
+            font-size: 20px;
+            position: relative;
+        }
+
+        .f-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary-gold);
+        }
+
+        .f-col p { color: #bdc3c7; line-height: 1.8; }
+
+        .f-links { list-style: none; }
+        .f-links li { margin-bottom: 12px; }
+        .f-links li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .f-links li a:hover { color: var(--secondary-gold); padding-left: 8px; }
+
+        .social-box { display: flex; gap: 15px; margin-top: 20px; }
+        .social-box a {
+            width: 38px; height: 38px; background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--secondary-gold); transition: 0.3s;
+        }
+        .social-box a:hover { background: var(--secondary-gold); color: #002d25; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-moon"></i> রমজান ২০২৬</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="planner.html">প্ল্যানার</a></li>
+                <li><a href="ruqyah.html">রুকইয়াহ</a></li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="zakat.html">যাকাত</a></li>
+                <li><a href="sadakah.html" class="active">সদাকা</a></li>
+                <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="sadakah-hero">
+        <h1>সদাকা ও চ্যারিটি</h1>
+        <p>আপনার ছোট একটি দান হতে পারে অন্যের হাসির কারণ</p>
+    </div>
+
+    <div class="container">
+        <h2 style="margin-top: 40px;">সদাকা দেওয়ার টিপস</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <i class="fas fa-heart"></i>
+                <h3>গোপনে দান</h3>
+                <p>গোপনে দান আল্লাহর রাগ প্রশমিত করে। চেষ্টা করুন এমনভাবে দিতে যেন আপনার বাম হাত না জানে ডান হাত কী দিচ্ছে।</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-utensils"></i>
+                <h3>ইফতার করানো</h3>
+                <p>কোনো রোজাদারকে ইফতার করালে আপনি সেই রোজাদারের সমান সওয়াব পাবেন, অথচ তার সওয়াব কমবে না।</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-tint"></i>
+                <h3>পানি সরবরাহ</h3>
+                <p>সর্বোত্তম সদাকা হলো তৃষ্ণার্তকে পানি পান করানো। কোনো অভাবী এলাকায় একটি টিউবওয়েল বসিয়ে দেওয়া সদকায়ে জারিয়া।</p>
+            </div>
+        </div>
+
+        <div class="charity-list">
+            <h2 style="text-align: left; margin-bottom: 30px;"><i class="fas fa-university"></i> নির্ভরযোগ্য চ্যারিটি প্রতিষ্ঠান</h2>
+            <div class="charity-item">
+                <div class="charity-info">
+                    <h4>আস-সুন্নাহ ফাউন্ডেশন</h4>
+                    <p>মানবসেবা ও দাওয়াহমূলক কাজে নিয়োজিত একটি অরাজনৈতিক প্রতিষ্ঠান।</p>
+                </div>
+                <a href="https://assunnahfoundation.org" target="_blank" class="btn">ওয়েবসাইট দেখুন</a>
+            </div>
+            <div class="charity-item">
+                <div class="charity-info">
+                    <h4>মাস্তুল ফাউন্ডেশন</h4>
+                    <p>এতিম শিশুদের শিক্ষা ও অসহায় মানুষের স্বাবলম্বী করার লক্ষ্যে কাজ করে।</p>
+                </div>
+                <a href="#" class="btn">ওয়েবসাইট দেখুন</a>
+            </div>
+            <div class="charity-item">
+                <div class="charity-info">
+                    <h4>বিদ্যানন্দ ফাউন্ডেশন</h4>
+                    <p>এক টাকার আহারসহ বিভিন্ন সমাজকল্যাণমূলক প্রকল্পের জন্য পরিচিত।</p>
+                </div>
+                <a href="#" class="btn">ওয়েবসাইট দেখুন</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-grid">
+            <div class="f-col">
+                <h3>রমজান ২০২৬</h3>
+                <p>আমরা ডিজিটাল প্ল্যাটফর্মের মাধ্যমে ইসলামের আলো সবার মাঝে ছড়িয়ে দিতে প্রতিশ্রুতিবদ্ধ। আমাদের এই ছোট উদ্যোগ যদি আপনার ইবাদতে সামান্যতম সাহায্য করে, তবেই আমাদের সার্থকতা।</p>
+                <div class="social-box">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="f-col">
+                <h3>দ্রুত নেভিগেশন</h3>
+                <ul class="f-links">
+                    <li><a href="index.html">রমজান ক্যালেন্ডার</a></li>
+                    <li><a href="planner.html">ডেইলি আমল চেকলিস্ট</a></li>
+                    <li><a href="ruqyah.html">রুকইয়াহ ও দোয়া</a></li>
+                    <li><a href="zakat.html">যাকাত ক্যালকুলেটর</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h3>প্রয়োজনীয় লিঙ্ক</h3>
+                <ul class="f-links">
+                    <li><a href="about.html">আমাদের লক্ষ্য</a></li>
+                    <li><a href="blog.html">ইসলামিক ব্লগ</a></li>
+                    <li><a href="sadakah.html">সদাকা গাইড</a></li>
+                    <li><a href="contact.html">যোগাযোগ করুন</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৬ রমজান প্রজেক্ট | ডিজাইন ও ডেভেলপমেন্ট: <strong>Md. Aminul Islam</strong></p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

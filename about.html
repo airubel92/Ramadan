@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের সম্পর্কে - রমজান ২০২৬</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0, 77, 64, 0.85), rgba(0, 77, 64, 0.85)), url('https://images.unsplash.com/photo-1519671282399-195223105a69?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .about-content { grid-template-columns: 1fr; }
+        }
+
+        .about-text h2 { text-align: left; }
+        
+        .vision-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--secondary-gold);
+            margin-top: 30px;
+        }
+
+        .developer-section {
+            background: #fdfaf0;
+            padding: 50px 0;
+            margin-top: 60px;
+            border-radius: 20px;
+        }
+
+        .dev-card {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .dev-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary-gold);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        /* Enhanced Footer */
+        .footer-premium {
+            background: #002d25;
+            color: #fff;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+            border-top: 3px solid var(--secondary-gold);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .f-col h3 { color: var(--secondary-gold); margin-bottom: 20px; }
+        .f-links { list-style: none; }
+        .f-links li { margin-bottom: 10px; }
+        .f-links li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .f-links li a:hover { color: var(--secondary-gold); padding-left: 10px; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--secondary-gold); transition: 0.3s;
+        }
+        .social-links a:hover { background: var(--secondary-gold); color: #002d25; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-moon"></i> রমজান ২০২৬</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="planner.html">প্ল্যানার</a></li>
+                <li><a href="ruqyah.html">রুকইয়াহ</a></li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="zakat.html">যাকাত</a></li>
+                <li><a href="sadakah.html">সদাকা</a></li>
+                <li><a href="about.html" class="active">আমাদের সম্পর্কে</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="about-hero">
+        <h1>আমাদের উদ্দেশ্য ও স্বপ্ন</h1>
+        <p>প্রযুক্তির মাধ্যমে ইসলামের সুমহান বাণী এবং রমজানের পবিত্রতা ছড়িয়ে দেওয়া</p>
+    </div>
+
+    <div class="container">
+        <div class="about-content">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1542840410-3092f99611a3?auto=format&fit=crop&q=80&w=800" alt="Vision" style="width: 100%; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+            </div>
+            <div class="about-text">
+                <h2>কেন এই উদ্যোগ?</h2>
+                <p>রমজান ২০২৬ ওয়েবসাইটটি তৈরি করা হয়েছে যাতে মুসলিম উম্মাহ তাদের পবিত্র এই মাসটিকে আরও সুশৃঙ্খল এবং ইবাদতময় করে তুলতে পারে। আমাদের মূল লক্ষ্য হলো একটি একক প্ল্যাটফর্মে সঠিক সময়সূচী, আমল ট্র্যাকার এবং প্রয়োজনীয় দোয়াগুলো পৌঁছে দেওয়া।</p>
+                <div class="vision-box">
+                    <h4><i class="fas fa-bullseye"></i> আমাদের ভিশন</h4>
+                    <p>আমরা চাই ডিজিটাল টুলস ব্যবহারের মাধ্যমে প্রতিটি মানুষ যেন তার ধর্মীয় দায়িত্বগুলো আরও সচেতনভাবে পালন করতে পারে এবং জ্ঞান অর্জনের মাধ্যমে ইসলামের সৌন্দর্য অনুভব করতে পারে।</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="developer-section">
+            <div class="dev-card">
+                <i class="fas fa-user-circle fa-5x" style="color: var(--primary-green); margin-bottom: 15px;"></i>
+                <h2>উদ্যোক্তার কথা</h2>
+                <p>আমি <strong>মো. আমিনুল ইসলাম</strong>, একজন কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং গ্র্যাজুয়েট। প্রযুক্তি এবং ধর্মের সেতুবন্ধন তৈরির ইচ্ছা থেকেই এই প্ল্যাটফর্মটি গড়ে তুলেছি। আপনার ইবাদত সহজতর করাই আমার এই ক্ষুদ্র প্রচেষ্টার সার্থকতা।</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="footer-grid">
+            <div class="f-col">
+                <h3>রমজান ২০২৬</h3>
+                <p>এটি একটি সেবামূলক প্ল্যাটফর্ম। এখানে প্রদত্ত তথ্য ও প্রযুক্তি আপনার রমজানকে সহজ করতে সাহায্য করবে। আমাদের সাথে থাকুন এবং অন্যদের সাথে শেয়ার করুন।</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="f-col">
+                <h3>প্রধান পেজসমূহ</h3>
+                <ul class="f-links">
+                    <li><a href="index.html">হোম / ক্যালেন্ডার</a></li>
+                    <li><a href="planner.html">ডেইলি আমল প্ল্যানার</a></li>
+                    <li><a href="zakat.html">যাকাত ক্যালকুলেটর</a></li>
+                    <li><a href="blog.html">ইসলামিক ব্লগ</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h3>অন্যান্য</h3>
+                <ul class="f-links">
+                    <li><a href="ruqyah.html">রুকইয়াহ শরইয়াহ</a></li>
+                    <li><a href="sadakah.html">সদাকা ও চ্যারিটি</a></li>
+                    <li><a href="about.html">আমাদের ভিশন</a></li>
+                    <li><a href="contact.html">যোগাযোগ করুন</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৬ রমজান প্রজেক্ট | পরিকল্পিত ও নির্মিত: <strong>মো. আমিনুল ইসলাম</strong></p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

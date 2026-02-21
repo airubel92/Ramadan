@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রমজান ২০২৬ - ক্যালেন্ডার ও সময়সূচী</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ল্যান্ডস্কেপ মোডে টেবিলটি যেন সুন্দর দেখায় তার জন্য অতিরিক্ত স্টাইল */
+        .phase-header {
+            background-color: #00695c !important;
+            color: white !important;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* ল্যান্ডস্কেপ ফিল নিশ্চিত করতে */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-moon"></i> রমজান ২০২৬</a>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">হোম</a></li>
+                <li><a href="planner.html">প্ল্যানার</a></li>
+                <li><a href="ruqyah.html">রুকইয়াহ</a></li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="zakat.html">যাকাত</a></li>
+                <li><a href="sadakah.html">সদাকা</a></li>
+                <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero" style="background: linear-gradient(rgba(0, 77, 64, 0.7), rgba(0, 77, 64, 0.7)), url('https://images.unsplash.com/photo-1564121211835-e88c852648ab?auto=format&fit=crop&q=80&w=1600'); background-size: cover; background-position: center; height: 300px; display: flex; align-items: center; justify-content: center; color: white; text-align: center;">
+        <div>
+            <h1>রমজান মুবারক ২০২৬</h1>
+            <p>ঢাকা ও পার্শ্ববর্তী এলাকার জন্য সঠিক সময়সূচী</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="calendar-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2>রমজান ক্যালেন্ডার ২০২৬ (ঢাকা)</h2>
+                <button class="btn" onclick="downloadCalendar()"><i class="fas fa-download"></i> Download Image</button>
+            </div>
+
+            <div class="table-responsive" id="calendar-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>রমজান</th>
+                            <th>তারিখ (ফেব্রুয়ারি/মার্চ)</th>
+                            <th>বার</th>
+                            <th>সেহরি (শেষ সময়)</th>
+                            <th>ইফতার (শুরু)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="phase-header"><td colspan="5">রহমতের ১০ দিন</td></tr>
+                        <tr><td>১</td><td>১৮ ফেব্রুয়ারি</td><td>বুধবার</td><td>৫:১৫ AM</td><td>৫:৫৮ PM</td></tr>
+                        <tr><td>২</td><td>১৯ ফেব্রুয়ারি</td><td>বৃহস্পতিবার</td><td>৫:১৪ AM</td><td>৫:৫৯ PM</td></tr>
+                        <tr><td>৩</td><td>২০ ফেব্রুয়ারি</td><td>শুক্রবার</td><td>৫:১৩ AM</td><td>৫:৫৯ PM</td></tr>
+                        <tr><td>৪</td><td>২১ ফেব্রুয়ারি</td><td>শনিবার</td><td>৫:১২ AM</td><td>৬:০০ PM</td></tr>
+                        <tr><td>৫</td><td>২২ ফেব্রুয়ারি</td><td>রবিবার</td><td>৫:১১ AM</td><td>৬:০০ PM</td></tr>
+                        <tr><td>৬</td><td>২৩ ফেব্রুয়ারি</td><td>সোমবার</td><td>৫:১০ AM</td><td>৬:০১ PM</td></tr>
+                        <tr><td>৭</td><td>২৪ ফেব্রুয়ারি</td><td>মঙ্গলবার</td><td>৫:০৯ AM</td><td>৬:০১ PM</td></tr>
+                        <tr><td>৮</td><td>২৫ ফেব্রুয়ারি</td><td>বুধবার</td><td>৫:০৮ AM</td><td>৬:০২ PM</td></tr>
+                        <tr><td>৯</td><td>২৬ ফেব্রুয়ারি</td><td>বৃহস্পতিবার</td><td>৫:০৭ AM</td><td>৬:০২ PM</td></tr>
+                        <tr><td>১০</td><td>২৭ ফেব্রুয়ারি</td><td>শুক্রবার</td><td>৫:০৬ AM</td><td>৬:০৩ PM</td></tr>
+
+                        <tr class="phase-header"><td colspan="5">মাগফিরাতের ১০ দিন</td></tr>
+                        <tr><td>১১</td><td>২৮ ফেব্রুয়ারি</td><td>শনিবার</td><td>৫:০৫ AM</td><td>৬:০৩ PM</td></tr>
+                        <tr><td>১২</td><td>১ মার্চ</td><td>রবিবার</td><td>৫:০৪ AM</td><td>৬:০৩ PM</td></tr>
+                        <tr><td>১৩</td><td>২ মার্চ</td><td>সোমবার</td><td>৫:০৩ AM</td><td>৬:০৪ PM</td></tr>
+                        <tr><td>১৪</td><td>৩ মার্চ</td><td>মঙ্গলবার</td><td>৫:০২ AM</td><td>৬:০৪ PM</td></tr>
+                        <tr><td>১৫</td><td>৪ মার্চ</td><td>বুধবার</td><td>৫:০১ AM</td><td>৬:০৫ PM</td></tr>
+                        <tr><td>১৬</td><td>৫ মার্চ</td><td>বৃহস্পতিবার</td><td>৫:০০ AM</td><td>৬:০৫ PM</td></tr>
+                        <tr><td>১৭</td><td>৬ মার্চ</td><td>শুক্রবার</td><td>৪:৫৯ AM</td><td>৬:০৫ PM</td></tr>
+                        <tr><td>১৮</td><td>৭ মার্চ</td><td>শনিবার</td><td>৪:৫৮ AM</td><td>৬:০৬ PM</td></tr>
+                        <tr><td>১৯</td><td>৮ মার্চ</td><td>রবিবার</td><td>৪:৫৭ AM</td><td>৬:০৬ PM</td></tr>
+                        <tr><td>২০</td><td>৯ মার্চ</td><td>সোমবার</td><td>৪:৫৬ AM</td><td>৬:০৬ PM</td></tr>
+
+                        <tr class="phase-header"><td colspan="5">নাজাতের ১০ দিন</td></tr>
+                        <tr><td>২১</td><td>১০ মার্চ</td><td>মঙ্গলবার</td><td>৪:৫৫ AM</td><td>৬:০৭ PM</td></tr>
+                        <tr><td>২২</td><td>১১ মার্চ</td><td>বুধবার</td><td>৪:৫৪ AM</td><td>৬:০৭ PM</td></tr>
+                        <tr><td>২৩</td><td>১২ মার্চ</td><td>বৃহস্পতিবার</td><td>৪:৫২ AM</td><td>৬:০৮ PM</td></tr>
+                        <tr><td>২৪</td><td>১৩ মার্চ</td><td>শুক্রবার</td><td>৪:৫১ AM</td><td>৬:০৮ PM</td></tr>
+                        <tr><td>২৫</td><td>১৪ মার্চ</td><td>শনিবার</td><td>৪:৫০ AM</td><td>৬:০৮ PM</td></tr>
+                        <tr><td>২৬</td><td>১৫ মার্চ</td><td>রবিবার</td><td>৪:৪৯ AM</td><td>৬:০৯ PM</td></tr>
+                        <tr><td>২৭</td><td>১৬ মার্চ</td><td>সোমবার</td><td>৪:৪৮ AM</td><td>৬:০৯ PM</td></tr>
+                        <tr><td>২৮</td><td>১৭ মার্চ</td><td>মঙ্গলবার</td><td>৪:৪৭ AM</td><td>৬:০৯ PM</td></tr>
+                        <tr><td>২৯</td><td>১৮ মার্চ</td><td>বুধবার</td><td>৪:৪৫ AM</td><td>৬:১০ PM</td></tr>
+                        <tr><td>৩০</td><td>১৯ মার্চ</td><td>বৃহস্পতিবার</td><td>৪:৪৪ AM</td><td>৬:১০ PM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 15px; font-size: 14px; color: #666; text-align: center;">* ইসলামিক ফাউন্ডেশন বাংলাদেশের সময় অনুযায়ী সময়সূচী পরিবর্তিত হতে পারে।</p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">হোম</a> | 
+            <a href="zakat.html">যাকাত ক্যালকুলেটর</a> | 
+            <a href="contact.html">যোগাযোগ</a>
+        </div>
+        <p>&copy; ২০২৬ রমজান প্রজেক্ট। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '70px';
+            navLinks.style.left = '0';
+            navLinks.style.width = '100%';
+            navLinks.style.backgroundColor = '#004d40';
+        });
+
+        // Image Download Logic
+        function downloadCalendar() {
+            const element = document.getElementById('calendar-section');
+            html2canvas(element).then(canvas => {
+                let link = document.createElement('a');
+                link.download = 'Ramadan_Calendar_2026_Dhaka.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/download.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রমজান প্ল্যানার - ডেইলি আমল চেকলিস্ট</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .planner-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .amol-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid #d4af37; /* secondary-gold value */
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .amol-text { font-size: 16px; color: #004d40; font-weight: 500; }
+        
+        /* Custom Checkbox Design */
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #004d40;
+        }
+
+        /* ৩টি লাইনে বাটন সাজানোর নতুন স্টাইল */
+        .day-selector-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .phase-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .phase-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #004d40;
+            margin-left: 5px;
+        }
+        .day-buttons-row {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr); /* ১০টি বাটন এক লাইনে */
+            gap: 8px;
+        }
+        .day-btn {
+            padding: 8px 5px;
+            background: #fff;
+            border: 1px solid #004d40;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .day-btn.active {
+            background: #004d40;
+            color: #fff;
+        }
+
+        /* মোবাইলের জন্য বাটন সাইজ অ্যাডজাস্টমেন্ট */
+        @media (max-width: 768px) {
+            .day-buttons-row {
+                grid-template-columns: repeat(5, 1fr); /* মোবাইলে ৫টি করে ২ লাইনে দেখাবে যেন ডানে স্ক্রল না লাগে */
+            }
+            .day-btn {
+                font-size: 11px;
+                padding: 6px 2px;
+            }
+        }
+
+        .section-header {
+            background: #004d40;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-moon"></i> রমজান ২০২৬</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="planner.html" class="active">প্ল্যানার</a></li>
+                <li><a href="ruqyah.html">রুকইয়াহ</a></li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="zakat.html">যাকাত</a></li>
+                <li><a href="sadakah.html">সদাকা</a></li>
+                <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-top: 20px;">তাকওয়া অর্জনে রমজান প্ল্যানার</h1>
+        <p style="text-align: center; margin-bottom: 20px;">এই পবিত্র রমজানে আল্লাহর দরবারে আপনার অবস্থা কী - নিজে তা মূল্যায়ন করুন।</p>
+
+        <div class="day-selector-container">
+            <div class="phase-group">
+                <span class="phase-label"><i class="fas fa-heart"></i> রহমত (১-১০)</span>
+                <div class="day-buttons-row" id="rahmat-days"></div>
+            </div>
+            <div class="phase-group">
+                <span class="phase-label"><i class="fas fa-praying-hands"></i> মাগফিরাত (১১-২০)</span>
+                <div class="day-buttons-row" id="magfirat-days"></div>
+            </div>
+            <div class="phase-group">
+                <span class="phase-label"><i class="fas fa-star"></i> নাজাত (২১-৩০)</span>
+                <div class="day-buttons-row" id="najat-days"></div>
+            </div>
+        </div>
+
+        <div class="planner-grid">
+            <div class="amol-card">
+                <div class="section-header">দৈনন্দিন করণীয় সমূহ (<span id="current-day-label">১</span> রমজান)</div>
+                <div id="daily-checklist">
+                    <div class="checklist-item"><span class="amol-text">১. আমি কি তাহাজ্জুদের নামাজ আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="1"></div>
+                    <div class="checklist-item"><span class="amol-text">২. আমি কি রোজা রেখেছি?</span><input type="checkbox" class="amol-check" data-id="2"></div>
+                    <div class="checklist-item"><span class="amol-text">৩. আমি কি ফজরের নামাজ জামায়াতের সাথে আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="3"></div>
+                    <div class="checklist-item"><span class="amol-text">৪. আমি কি ফজরের সময় সূরা ইয়াসিন তিলাওয়াত করেছি?</span><input type="checkbox" class="amol-check" data-id="4"></div>
+                    <div class="checklist-item"><span class="amol-text">৫. আমি কি ঝগড়া-বিবাদ, গালগালি ও মিথ্যা থেকে বিরত ছিলাম?</span><input type="checkbox" class="amol-check" data-id="5"></div>
+                    <div class="checklist-item"><span class="amol-text">৬. আমি কি জোহরের নামাজ জামায়াতের সাথে আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="6"></div>
+                    <div class="checklist-item"><span class="amol-text">৭. আমি কি কমপক্ষে এক পারা কুরআন তিলাওয়াত করেছি?</span><input type="checkbox" class="amol-check" data-id="7"></div>
+                    <div class="checklist-item"><span class="amol-text">৮. আমি কি আসরের নামাজ জামায়াতের সাথে আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="8"></div>
+                    <div class="checklist-item"><span class="amol-text">৯. আমি কি নবীজী (সা.)-এর প্রতি ১০০ বার দরুদ পড়েছি?</span><input type="checkbox" class="amol-check" data-id="9"></div>
+                    <div class="checklist-item"><span class="amol-text">১০. আমি কি দিনে একশত বার ইস্তিগফার পড়েছি?</span><input type="checkbox" class="amol-check" data-id="10"></div>
+                    <div class="checklist-item"><span class="amol-text">১১. আমি কি মাগরিবের নামাজ জামায়াতের সাথে আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="11"></div>
+                    <div class="checklist-item"><span class="amol-text">১২. আমি কি এশার নামাজ জামায়াতের সাথে আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="12"></div>
+                    <div class="checklist-item"><span class="amol-text">১৩. আমি কি পূর্ণ ২০ রাকাত তারাবীহ পড়েছি?</span><input type="checkbox" class="amol-check" data-id="13"></div>
+                    <div class="checklist-item"><span class="amol-text">১৪. আমি কি বাবা-মায়ের খেদমত করেছি?</span><input type="checkbox" class="amol-check" data-id="14"></div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="amol-card">
+                    <div class="section-header">বিশেষ আমল (সাপ্তাহিক/অন্যান্য)</div>
+                    <div class="checklist-item"><span class="amol-text">১. কোনো মুসলিমকে ইফতার করিয়েছি?</span><input type="checkbox" class="amol-check" data-id="w1"></div>
+                    <div class="checklist-item"><span class="amol-text">২. আল্লাহর রাস্তায় সদকা করেছি?</span><input type="checkbox" class="amol-check" data-id="w2"></div>
+                    <div class="checklist-item"><span class="amol-text">৩. জুমার দিনে সূরা কাহফ তিলাওয়াত করেছি?</span><input type="checkbox" class="amol-check" data-id="w3"></div>
+                    <div class="checklist-item"><span class="amol-text">৪. সালাতুত তাসবীহ আদায় করেছি?</span><input type="checkbox" class="amol-check" data-id="w4"></div>
+                    <div class="checklist-item"><span class="amol-text">৫. ইয়াতিমদের সহায়তা করেছি?</span><input type="checkbox" class="amol-check" data-id="w5"></div>
+                    <div class="checklist-item"><span class="amol-text">৬. নিজের মৃত্যুর কথা স্মরণ করেছি?</span><input type="checkbox" class="amol-check" data-id="w6"></div>
+                </div>
+
+                <div class="amol-card">
+                    <div class="section-header">পুরো রমজান চেকলিস্ট</div>
+                    <div class="checklist-item"><span class="amol-text">১. কুরআন একবার খতম করেছি?</span><input type="checkbox" class="amol-check" data-id="r1"></div>
+                    <div class="checklist-item"><span class="amol-text">২. গোসল, ওযু ও দোয়ার মাসয়ালা শিখেছি?</span><input type="checkbox" class="amol-check" data-id="r2"></div>
+                    <div class="checklist-item"><span class="amol-text">৩. পুরো রমজান তারাবীহ পড়েছি?</span><input type="checkbox" class="amol-check" data-id="r3"></div>
+                    <div class="checklist-item"><span class="amol-text">৪. পুরো রমজান রোজা রেখেছি?</span><input type="checkbox" class="amol-check" data-id="r4"></div>
+                    <div class="checklist-item"><span class="amol-text">৫. এক খতম কুরআন শুনেছি?</span><input type="checkbox" class="amol-check" data-id="r5"></div>
+                    <div class="checklist-item"><span class="amol-text">৬. শেষ দশকের বেজোড় রাতে ইবাদত করেছি?</span><input type="checkbox" class="amol-check" data-id="r6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #eee;">
+        <p>&copy; ২০২৬ রমজান প্রজেক্ট। আপনার ইবাদত কবুল হোক।</p>
+    </footer>
+
+    <script>
+        let currentDay = 1;
+        const dayLabel = document.getElementById('current-day-label');
+
+        const rahmatDiv = document.getElementById('rahmat-days');
+        const magfiratDiv = document.getElementById('magfirat-days');
+        const najatDiv = document.getElementById('najat-days');
+
+        // Create 30 Days Buttons in 3 Groups
+        for(let i=1; i<=30; i++) {
+            let btn = document.createElement('button');
+            btn.className = `day-btn ${i===1?'active':''}`;
+            btn.innerText = `রমজান ${i}`;
+            btn.onclick = () => switchDay(i);
+            
+            if(i <= 10) rahmatDiv.appendChild(btn);
+            else if(i <= 20) magfiratDiv.appendChild(btn);
+            else najatDiv.appendChild(btn);
+        }
+
+        function switchDay(day) {
+            currentDay = day;
+            dayLabel.innerText = day;
+            document.querySelectorAll('.day-btn').forEach((b, idx) => {
+                b.classList.toggle('active', (idx + 1) === day);
+            });
+            loadData();
+        }
+
+        const checkboxes = document.querySelectorAll('.amol-check');
+        
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const dataId = cb.getAttribute('data-id');
+                const storageKey = `ramadan_day_${currentDay}_${dataId}`;
+                localStorage.setItem(storageKey, cb.checked);
+            });
+        });
+
+        function loadData() {
+            checkboxes.forEach(cb => {
+                const dataId = cb.getAttribute('data-id');
+                const storageKey = `ramadan_day_${currentDay}_${dataId}`;
+                cb.checked = localStorage.getItem(storageKey) === 'true';
+            });
+        }
+
+        loadData();
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/planner.js"></script>
+</body>
+</html>
